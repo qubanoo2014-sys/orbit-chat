@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Orbit Chat</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script defer src="/static/chat.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="mark" aria-hidden="true">◎</div>
+      <div><h1>Orbit Chat</h1><p>Czat przez internet</p></div>
+    </header>
+    <section id="join-panel">
+      <h2>Dołącz do pokoju</h2>
+      <form id="join-form">
+        <label>Twój nick <input id="name" maxlength="24" required placeholder="np. Alex" autocomplete="nickname"></label>
+        <label>Nazwa pokoju <input id="room" maxlength="32" required value="Znajomi"></label>
+        <button type="submit">Dołącz</button>
+      </form>
+      <p class="note">Każdy, kto zna nazwę pokoju, może do niego dołączyć.</p>
+    </section>
+    <section id="chat-panel" hidden>
+      <div class="bar">
+        <h2 id="room-title"></h2>
+        <button id="leave" type="button" class="secondary">Wyjdź</button>
+      </div>
+      <p id="status" role="status">Łączenie…</p>
+      <div id="messages" role="log" aria-label="Wiadomości"></div>
+      <form id="send-form">
+        <input id="message" maxlength="1000" required placeholder="Napisz wiadomość…" autocomplete="off" aria-label="Wiadomość">
+        <button type="submit">Wyślij</button>
+      </form>
+    </section>
+    <p id="error" role="alert"></p>
+    <footer>Nie udostępniaj haseł ani danych osobowych. Wiadomości znikają po restarcie serwera.</footer>
+  </main>
+</body>
+</html>
